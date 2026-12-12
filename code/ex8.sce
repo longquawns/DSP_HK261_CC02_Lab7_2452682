@@ -43,9 +43,11 @@ if alias_difference <= tol8 then
     error("Exercise 8: the chosen inputs did not demonstrate aliasing.");
 end
 
-// Textbook operation model; these are NOT measurements of FFTW internals.
-// Method 1: direct real convolution; Method 3: direct complex DFTs.
-// Method 4: three radix-2 complex transforms, plus spectral products.
+// Reference counts, not measurements of the FFT implementation.
+// Method 1 model: direct real convolution; Method 4 model: radix-2 FFTs.
+// count_M3/count_A3 assume explicit DIRECT DFT sums at N=251.
+// The printed M3 line is only this reference, not the cost of fft at N=251.
+// Do not use that reference to rank Method 3 against direct convolution.
 count_M1 = 126^2; count_A1 = count_M1-L;
 count_M3 = 3*251^2+251; count_A3 = 3*251*(251-1);
 count_M4 = 3*(256/2)*log2(256)+256;

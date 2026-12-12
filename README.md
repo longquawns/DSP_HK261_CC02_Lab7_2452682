@@ -21,3 +21,7 @@ exec("code/ex8.sce", -1);
 
 Each script prints its results and numerical comparison errors. Exercises 6
 and 8 also display plots and save them to `figure/` when graphics are available.
+
+In Exercise 8, the operation counts printed for an explicit 251-point DFT
+are a reference model. They do not measure the prime-length `fft` routine
+and should not be used to rank its actual cost against direct convolution.
